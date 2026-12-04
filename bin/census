@@ -1,0 +1,9 @@
+#!/usr/bin/env php
+<?php
+
+use Colvert\Report;
+use Colvert\Reserve;
+
+require dirname(__DIR__).'/vendor/autoload.php';
+
+echo Report::render(Reserve::build());
