@@ -9,11 +9,14 @@ final class Report
      */
     public static function render(array $reserve): string
     {
+        $counted = array_map(fn (Quackable $bird) => new QuackCounter($bird), $reserve);
+
         $text = "Recensement de la réserve de Colvert\n";
-        foreach (Census::lines($reserve) as $line) {
+        foreach (Census::lines($counted) as $line) {
             $text .= "  $line\n";
         }
+        $quacks = array_sum(array_map(fn (QuackCounter $counter) => $counter->quacks, $counted));
 
-        return $text;
+        return $text."Cris comptés : $quacks\n";
     }
 }

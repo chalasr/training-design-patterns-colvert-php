@@ -1,11 +1,10 @@
-# Étape 1 : solution du TP 8 (Adapter)
+# Étape 2 : solution du TP 9 (Decorator)
 
-- `GooseAdapter` et `ElectronicCallAdapter` implémentent `Quackable`, l'interface que le recensement attend.
-- Chacun **garde** l'objet de `BirdLib` et **traduit** l'appel : `quack()` devient `honk()`, ou `emit(440)`.
-- La fréquence est un réglage de l'adaptateur, passé par celui qui assemble la réserve (`Reserve::build()`). L'appeau ne la connaît pas, le recensement non plus.
-- `Census` et `Report` n'ont pas changé : c'est tout l'intérêt.
+- `QuackCounter` est un **décorateur** : il implémente `Quackable`, enveloppe un autre `Quackable`, ajoute un comportement (compter) et transmet l'appel.
+- Il enveloppe n'importe quel oiseau : un canard, une oie adaptée, et même un autre compteur. Aucune classe de canard n'a été modifiée.
+- `Report::render()` enveloppe chaque oiseau au moment du rapport. La réserve elle-même ne sait pas qu'on compte.
+- `public private(set)` (PHP 8.4) : le compte se lit de l'extérieur, mais seul le compteur le modifie.
 
-## Pourquoi pas l'héritage, ni `__call()` ?
+## Adapter ou Decorator ?
 
-- Hériter de `Goose` exposerait `honk()` au recensement, et lierait Colvert aux détails de `BirdLib`. Ici, c'est même impossible : `Goose` est `final`.
-- `__call()` transmettrait n'importe quel appel à l'oie, sans contrôle ni autocomplétion. L'adaptateur explicite dit exactement ce qu'il offre.
+Les deux enveloppent un objet. L'adaptateur **change l'interface** (`honk()` devient `quack()`). Le décorateur **garde la même interface** et ajoute un comportement : on peut donc empiler les décorateurs.
