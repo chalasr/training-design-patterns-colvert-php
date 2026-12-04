@@ -2,6 +2,9 @@
 
 namespace Colvert;
 
+use BirdLib\ElectronicCall;
+use BirdLib\Goose;
+
 final class Reserve
 {
     /**
@@ -13,6 +16,8 @@ final class Reserve
             'Gaston, colvert' => new Mallard(),
             "Margot, sarcelle d'hiver" => new Teal(),
             'Bibi, leurre en plastique' => new RubberDuck(),
+            'Gertrude, oie cendrée' => new GooseAdapter(new Goose()),
+            'Appeau électronique' => new ElectronicCallAdapter(new ElectronicCall(), 440),
         ];
     }
 }
