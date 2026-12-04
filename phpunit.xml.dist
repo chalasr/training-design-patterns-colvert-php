@@ -9,11 +9,6 @@
             <directory>tests</directory>
         </testsuite>
     </testsuites>
-    <groups>
-        <exclude>
-            <group>tp11</group>
-        </exclude>
-    </groups>
     <source>
         <include>
             <directory>src</directory>
