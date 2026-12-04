@@ -11,7 +11,6 @@
     </testsuites>
     <groups>
         <exclude>
-            <group>tp10</group>
             <group>tp11</group>
         </exclude>
     </groups>

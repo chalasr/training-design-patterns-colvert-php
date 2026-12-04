@@ -1,10 +1,14 @@
-# Étape 2 : solution du TP 9 (Decorator)
+# Étape 3 : solution du TP 10 (Composite)
 
-- `QuackCounter` est un **décorateur** : il implémente `Quackable`, enveloppe un autre `Quackable`, ajoute un comportement (compter) et transmet l'appel.
-- Il enveloppe n'importe quel oiseau : un canard, une oie adaptée, et même un autre compteur. Aucune classe de canard n'a été modifiée.
-- `Report::render()` enveloppe chaque oiseau au moment du rapport. La réserve elle-même ne sait pas qu'on compte.
-- `public private(set)` (PHP 8.4) : le compte se lit de l'extérieur, mais seul le compteur le modifie.
+- `Flock` est un **composite** : elle implémente `Quackable`, comme ses membres. Pour le recensement, une volée est un oiseau comme un autre.
+- `quack()` demande son cri à chaque membre, sans savoir ce qu'il est : canard, oie adaptée, oiseau compté, ou autre volée. La récursion se fait toute seule.
+- `IteratorAggregate` permet de parcourir la volée avec `foreach`.
+- `Census` et `Report` n'ont pas changé.
 
-## Adapter ou Decorator ?
+## Le rapport compte 7 cris
 
-Les deux enveloppent un objet. L'adaptateur **change l'interface** (`honk()` devient `quack()`). Le décorateur **garde la même interface** et ajoute un comportement : on peut donc empiler les décorateurs.
+Chaque entrée de la réserve est enveloppée dans un seul compteur : une volée de trois oiseaux compte pour un cri. Pour compter chaque oiseau, il faudrait envelopper les membres des volées, donc parcourir l'arbre : c'est à ça que sert `getIterator()`.
+
+## `add()` sur la feuille ?
+
+Le GoF hésite : mettre `add()` dans l'interface commune rend feuilles et volées interchangeables, mais oblige un canard à refuser `add()`. Ici, `add()` n'existe que sur `Flock` : on préfère la sûreté du typage.
