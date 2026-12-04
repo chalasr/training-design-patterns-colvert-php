@@ -13,7 +13,6 @@
         <exclude>
             <group>tp10</group>
             <group>tp11</group>
-            <group>tp-proxy</group>
         </exclude>
     </groups>
     <source>
