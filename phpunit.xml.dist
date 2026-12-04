@@ -12,7 +12,6 @@
     <groups>
         <exclude>
             <group>tp-proxy</group>
-            <group>tp12</group>
         </exclude>
     </groups>
     <source>

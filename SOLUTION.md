@@ -1,16 +1,9 @@
-# Étape 4 : solution du TP 11 (State)
+# Étape 5 : solution du TP 12 (Chain of Responsibility)
 
-- `RingingState` est l'interface de l'**état** : une méthode par action, qui rend l'état suivant ou lève `RingingRefused`.
-- Un **état concret** par statut : `Observed`, `Captured`, `Ringed`, `Released`, `InCare`. Chacun ne redéfinit que les actions qu'il permet.
-- `BaseState` refuse tout par défaut, avec le même message. Sans elle, chaque état répéterait trois ou quatre refus.
-- `RingingRecord` est le **contexte** : il garde l'état courant et lui délègue chaque action. Plus aucun `if` sur le statut.
-- La règle « jamais deux bagues » reste un `if` dans `Captured` : elle dépend d'une donnée de la fiche, pas seulement du statut.
+- `Volunteer`, `Ornithologist` et `NationalCommittee` sont les maillons d'une **chaîne de responsabilité**. Chacun valide la fiche s'il le peut, sinon il la passe au suivant : `$this->next?->review($sighting) ?? 'personne ne peut la valider'`.
+- Celui qui envoie la fiche ne connaît que le premier maillon. Chaque maillon ne connaît que le suivant. L'ordre de la chaîne se décide à un seul endroit, là où on l'assemble avec `then()`.
+- Le comité national valide tout ce qui lui arrive : placé en dernier, il garantit qu'aucune fiche ne tombe de la chaîne. Sans lui, une espèce très rare arrive au bout, et personne ne la valide.
 
-## Ajouter un statut, ajouter une action
+## Pour aller plus loin
 
-- Ajouter un **statut** (`InCare`) : une classe, et une ligne dans chaque état qui y mène. Rien dans les autres.
-- Ajouter une **action** (`treat()`) : une méthode dans l'interface, dans `BaseState`, dans le contexte, et dans chaque état qui l'accepte. C'est le coût du pattern : il facilite les nouveaux statuts, pas les nouvelles actions.
-
-## Et un `enum` ?
-
-Un `enum` PHP peut porter des méthodes : `enum RingingStatus { case Observed; ... public function capture(): self { return match ($this) { ... }; } }`. Pour quelques statuts et des transitions simples, c'est plus court, et c'est ce que fait Pronto avec `OrderStatus`. Le pattern State devient utile quand chaque état a beaucoup de comportement, ou des données propres.
+Les `review()` du bénévole et de l'ornithologue ont le même déroulé : valider si possible, sinon transmettre. On peut le remonter dans `Reviewer`, avec deux méthodes abstraites, `canValidate()` et `name()` : c'est une Template Method. Chaque maillon ne dit plus que ce qu'il sait valider, et comment il s'appelle.
