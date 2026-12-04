@@ -1,6 +1,6 @@
 # Colvert : projet de travaux pratiques, formation Design Patterns
 
-Colvert suit une réserve ornithologique : il recense les oiseaux de la réserve d'après leur cri, et tient les fiches de baguage. Ce dépôt est le code des travaux pratiques du jour 3 : Adapter, Decorator, Composite et State, plus une démonstration de Proxy.
+Colvert suit une réserve ornithologique : il recense les oiseaux de la réserve d'après leur cri, et tient les fiches de baguage. Ce dépôt est le code des travaux pratiques du jour 3 : Adapter, Decorator, Proxy, Composite et State.
 
 C'est du PHP objet ordinaire, sans framework. Tout le recensement tourne autour d'une seule interface, `Quackable` (`src/Quackable.php`) : un objet qui sait pousser un cri, `quack(): string`.
 
@@ -42,7 +42,7 @@ Résultat attendu sur `etape-0` : `OK (14 tests, 22 assertions)`, puis le recens
 | `src/Census.php` | `Census::lines()`, le recensement : une ligne par oiseau, avec son cri |
 | `src/Reserve.php` | `Reserve::build()`, les oiseaux de la réserve et leur nom |
 | `src/Report.php` | le texte qu'affiche `php bin/census` |
-| `src/Ringing/` | la fiche de baguage d'un oiseau (TP 11) |
+| `src/Ringing/` | la fiche de baguage d'un oiseau (TP 11), le fichier national des bagues (TP Proxy) |
 | `lib/BirdLib/` | une bibliothèque tierce : une oie et un appeau électronique. **On ne la modifie pas.** |
 | `demos/` | les démonstrations du formateur |
 
@@ -68,6 +68,7 @@ git switch -c tp9 origin/etape-1
 |---|---|---|---|
 | [TP 8](docs/tp/tp8-adapter.md) | Adapter | `etape-0` | `etape-1` |
 | [TP 9](docs/tp/tp9-decorator.md) | Decorator | `etape-1` | `etape-2` |
+| [TP Proxy](docs/tp/tp-proxy.md) | Proxy | `etape-2` | `etape-2-proxy` |
 | [TP 10](docs/tp/tp10-composite.md) | Composite | `etape-2` | `etape-3` |
 | [TP 11](docs/tp/tp11-state.md) | State | `etape-3` | `etape-4` |
 
