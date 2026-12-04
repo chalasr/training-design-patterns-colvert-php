@@ -1,6 +1,6 @@
 # Colvert : projet de travaux pratiques, formation Design Patterns
 
-Colvert suit une réserve ornithologique : il recense les oiseaux de la réserve d'après leur cri, et tient les fiches de baguage. Ce dépôt est le code des travaux pratiques du jour 3 : Adapter, Decorator, Proxy, Composite et State.
+Colvert suit une réserve ornithologique : il recense les oiseaux de la réserve d'après leur cri, et tient les fiches de baguage. Ce dépôt est le code des travaux pratiques du jour 3 : Adapter, Decorator, Proxy, Composite, State et Chain of Responsibility.
 
 C'est du PHP objet ordinaire, sans framework. Tout le recensement tourne autour d'une seule interface, `Quackable` (`src/Quackable.php`) : un objet qui sait pousser un cri, `quack(): string`.
 
@@ -43,6 +43,7 @@ Résultat attendu sur `etape-0` : `OK (14 tests, 22 assertions)`, puis le recens
 | `src/Reserve.php` | `Reserve::build()`, les oiseaux de la réserve et leur nom |
 | `src/Report.php` | le texte qu'affiche `php bin/census` |
 | `src/Ringing/` | la fiche de baguage d'un oiseau (TP 11), le fichier national des bagues (TP Proxy) |
+| `src/Sighting/` | les fiches d'observation et leur validation (TP 12) |
 | `lib/BirdLib/` | une bibliothèque tierce : une oie et un appeau électronique. **On ne la modifie pas.** |
 | `demos/` | les démonstrations du formateur |
 
@@ -71,6 +72,7 @@ git switch -c tp9 origin/etape-1
 | [TP Proxy](docs/tp/tp-proxy.md) | Proxy | `etape-2` | `etape-2-proxy` |
 | [TP 10](docs/tp/tp10-composite.md) | Composite | `etape-2` | `etape-3` |
 | [TP 11](docs/tp/tp11-state.md) | State | `etape-3` | `etape-4` |
+| [TP 12](docs/tp/tp12-chain.md) | Chain of Responsibility | `etape-4` | `etape-5` |
 
 En retard ou bloqué ? Repartez de la solution de l'étape précédente. Chaque branche de solution contient un `SOLUTION.md` qui explique ses choix. Pour voir exactement ce qu'une étape a changé : `git diff origin/etape-0 origin/etape-1`.
 
